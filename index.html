@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Plugins & MCP Servers Guide 2026</title>
+    <meta name="description" content="Complete guide to Claude Code plugins and MCP servers in 2026. Find the best extensions for coding, research, and automation.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Claude Code Plugins & MCP Servers Guide</h1>
+            <p class="subtitle">The curated directory for AI agent builders in 2026</p>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search plugins...">
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="filters">
+            <div class="filter-group">
+                <label>Category:</label>
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="coding">Coding</option>
+                    <option value="research">Research</option>
+                    <option value="automation">Automation</option>
+                    <option value="memory">Memory</option>
+                    <option value="browser">Browser</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Difficulty:</label>
+                <select id="difficultyFilter">
+                    <option value="all">All Levels</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="plugin-table">
+            <table id="pluginsTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Stars</th>
+                        <th>Difficulty</th>
+                    </tr>
+                </thead>
+                <tbody id="pluginsBody">
+                </tbody>
+            </table>
+        </section>
+
+        <section class="setup-tutorial">
+            <h2>MCP Server Setup Tutorial</h2>
+            <div class="code-block">
+                <pre><code># Install MCP server
+npm install -g @anthropic-ai/mcp-server
+
+# Configure in Claude Code settings
+cat > ~/.claude/settings.json << 'EOF'
+{
+  "mcpServers": {
+    "server-name": {
+      "command": "npx",
+      "args": ["-y", "@anthropic-ai/mcp-server"]
+    }
+  }
+}
+EOF</code></pre>
+            </div>
+        </section>
+
+        <section class="best-by-use-case">
+            <h2>Best Plugins by Use Case</h2>
+            <div class="use-case-grid">
+                <div class="use-case-card">
+                    <h3>Coding</h3>
+                    <ul>
+                        <li><strong>context7</strong> - Enhanced context management</li>
+                        <li><strong>sequential-thinking</strong> - Step-by-step reasoning</li>
+                        <li><strong>github</strong> - Repository integration</li>
+                    </ul>
+                </div>
+                <div class="use-case-card">
+                    <h3>Research</h3>
+                    <ul>
+                        <li><strong>Firecrawl</strong> - Web scraping & data extraction</li>
+                        <li><strong>mem0</strong> - Long-term memory</li>
+                        <li><strong>brave-search</strong> - Web search</li>
+                    </ul>
+                </div>
+                <div class="use-case-card">
+                    <h3>Automation</h3>
+                    <ul>
+                        <li><strong>browser-tools</strong> - Browser automation</li>
+                        <li><strong>filesystem</strong> - File operations</li>
+                        <li><strong>slack</strong> - Team communication</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="quickstart">
+            <h2>Create Your Own MCP Server</h2>
+            <div class="code-block">
+                <pre><code># Initialize a new MCP server
+npm init -mcp-server
+cd my-mcp-server
+
+# Basic server structure
+import { Server } from '@modelcontextprotocol/sdk/server/index.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+
+const server = new Server({
+    name: 'my-mcp-server',
+    version: '1.0.0'
+}, {
+    capabilities: {
+        tools: {}
+    }
+});
+
+await server.connect(new StdioServerTransport());
+console.log('MCP Server running...');</code></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Built for AI agent developers in 2026</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
